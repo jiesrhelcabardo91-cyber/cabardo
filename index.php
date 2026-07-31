@@ -1,5 +1,5 @@
 <?php
-require_once 'config.php';
+require_once 'config/config.php';
 
 // Kapag nag-submit ng form (POST Request)
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -21,6 +21,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 } else {
     // Kapag binitbit lang ang index.php sa browser, ipakita ang HTML Form
-    include 'form.html';
+    include 'views/form.html';
 }
 ?>

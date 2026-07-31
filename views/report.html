@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Salary Report - <?php echo htmlspecialchars($data['employee_name']); ?></title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
     <style>
         /* Specific Styles for Printable Report */
         .report-card {
@@ -63,7 +63,7 @@
     <h3>Employee Details</h3>
     <table class="report-table">
         <tr>
-            <strong>Employee ID:</strong> #<?php echo $data['employee_id']; ?>
+            <td colspan="2"><strong>Employee ID:</strong> #<?php echo $data['employee_id']; ?></td>
         </tr>
         <tr>
             <td><strong>Name:</strong> <?php echo htmlspecialchars($data['employee_name']); ?></td>

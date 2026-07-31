@@ -1,5 +1,5 @@
 <?php
-require_once 'config.php';
+require_once 'config/config.php';
 
 if (isset($_GET['id']) && !empty($_GET['id'])) {
     $employee_id = intval($_GET['id']);
@@ -24,7 +24,7 @@ if (isset($_GET['id']) && !empty($_GET['id'])) {
 
     if ($result->num_rows > 0) {
         $data = $result->fetch_assoc();
-        include 'report.html';
+        include 'views/report.html';
     } else {
         echo "Employee record not found.";
     }

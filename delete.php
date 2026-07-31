@@ -1,5 +1,5 @@
 <?php
-require_once 'config.php';
+require_once 'config/config.php';
 
 // Suriin kung may 'id' na pinasa sa URL
 if (isset($_GET['id']) && !empty($_GET['id'])) {

@@ -1,5 +1,5 @@
 <?php
-require_once 'config.php';
+require_once 'config/config.php';
 
 // KAPAG CLINICK ANG '+ SALARY' BUTTON (GET Request sa URL)
 if ($_SERVER["REQUEST_METHOD"] == "GET" && isset($_GET['id'])) {
@@ -12,7 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] == "GET" && isset($_GET['id'])) {
     if ($result->num_rows > 0) {
         $employee = $result->fetch_assoc();
         // I-load ang HTML form
-        include 'add_salary.html';
+        include 'views/add_salary.html';
     } else {
         echo "Employee not found.";
     }

@@ -1,5 +1,5 @@
 <?php
-require_once 'config.php';
+require_once 'config/config.php';
 
 // 1. Kukunin ang kabuuang bilang ng mga empleyado
 $total_employees_query = "SELECT COUNT(*) as total FROM employees";
@@ -17,7 +17,7 @@ $sql = "SELECT e.employee_id, CONCAT(e.first_name, ' ', e.last_name) AS employee
 $result = $conn->query($sql);
 
 // 3. I-load ang hiwalay na HTML UI file
-include 'dashboard.html';
+include 'views/dashboard.html';
 
 $conn->close();
 ?>

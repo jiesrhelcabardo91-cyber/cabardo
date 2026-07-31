@@ -147,6 +147,15 @@ tbody tr:hover {
     background-color: #138496;
 }
 
+.btn-report {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.btn-report:hover {
+    background-color: #e0a800;
+}
+
 .btn-delete {
     background-color: #dc3545;
     color: white;
