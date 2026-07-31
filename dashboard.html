@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Salary Dashboard</h1>
+        <a href="index.php" class="btn">+ Add New Employee</a>
+    </div>
+
+    <h3>Total Employees: <?php echo $total_employees; ?></h3>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Basic Salary</th>
+                    <th>Net Salary</th>
+                    <th style="text-align: center;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php if ($result->num_rows > 0): ?>
+                    <?php while($row = $result->fetch_assoc()): ?>
+                        <tr>
+                            <td><?php echo $row['employee_id']; ?></td>
+                            <td><?php echo htmlspecialchars($row['employee_name']); ?></td>
+                            <td><?php echo htmlspecialchars($row['department']); ?></td>
+                            <td>$<?php echo number_format($row['basic_salary'] ?? 0, 2); ?></td>
+                            <td><strong>$<?php echo number_format($row['net_salary'] ?? 0, 2); ?></strong></td>
+                            <td class="action-buttons">
+                                <!-- Add Salary Button -->
+                                <a href="add_salary.php?id=<?php echo $row['employee_id']; ?>" class="btn-action btn-add">Add</a>
+                                
+                                <!-- Report Button (BAGO) -->
+                                <a href="report.php?id=<?php echo $row['employee_id']; ?>" class="btn-action btn-report">Report</a>
+
+                                <!-- Delete Button -->
+                                <a href="delete.php?id=<?php echo $row['employee_id']; ?>" 
+                                   class="btn-action btn-delete" 
+                                   onclick="return confirm('Sigurado ka bang gusto mong burahin si <?php echo htmlspecialchars($row['employee_name']); ?>?');">
+                                   Delete
+                                </a>
+                            </td>
+                        </tr>
+                    <?php endwhile; ?>
+                <?php else: ?>
+                    <tr><td colspan="6" style="text-align: center;">No records found.</td></tr>
+                <?php endif; ?>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
