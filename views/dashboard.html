@@ -4,62 +4,70 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Employee Dashboard</title>
+    <!-- Bootstrap 5 loaded via custom style.css -->
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body class="bg-light">
 
-<div class="container">
-    <div class="header">
-        <h1>Salary Dashboard</h1>
-        <a href="index.php" class="btn">+ Add New Employee</a>
+<div class="container py-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4 bg-white p-4 rounded-3 shadow-sm">
+        <div>
+            <h1 class="h3 text-primary mb-1 fw-bold">Salary Dashboard</h1>
+            <span class="badge bg-secondary">Total Employees: <?php echo $total_employees; ?></span>
+        </div>
+        <a href="index.php" class="btn btn-primary shadow-sm fw-semibold">+ Add New Employee</a>
     </div>
 
-    <h3>Total Employees: <?php echo $total_employees; ?></h3>
-
-    <div class="table-container">
-        <table>
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Department</th>
-                    <th>Basic Salary</th>
-                    <th>Net Salary</th>
-                    <th style="text-align: center;">Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php if ($result->num_rows > 0): ?>
-                    <?php while($row = $result->fetch_assoc()): ?>
+    <!-- Table Container -->
+    <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle mb-0">
+                    <thead class="table-dark">
                         <tr>
-                            <td><?php echo $row['employee_id']; ?></td>
-                            <td><?php echo htmlspecialchars($row['employee_name']); ?></td>
-                            <td><?php echo htmlspecialchars($row['department']); ?></td>
-                            <td>$<?php echo number_format($row['basic_salary'] ?? 0, 2); ?></td>
-                            <td><strong>$<?php echo number_format($row['net_salary'] ?? 0, 2); ?></strong></td>
-                            <td class="action-buttons">
-                                <!-- Add Salary Button -->
-                                <a href="add_salary.php?id=<?php echo $row['employee_id']; ?>" class="btn-action btn-add">Add</a>
-                                
-                                <!-- Report Button -->
-                                <a href="report.php?id=<?php echo $row['employee_id']; ?>" class="btn-action btn-report">Report</a>
-
-                                <!-- Delete Button -->
-                                <a href="delete.php?id=<?php echo $row['employee_id']; ?>" 
-                                   class="btn-action btn-delete" 
-                                   onclick="return confirm('Sigurado ka bang gusto mong burahin si <?php echo htmlspecialchars($row['employee_name']); ?>?');">
-                                   Delete
-                                </a>
-                            </td>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Basic Salary</th>
+                            <th>Net Salary</th>
+                            <th class="text-center">Actions</th>
                         </tr>
-                    <?php endwhile; ?>
-                <?php else: ?>
-                    <tr><td colspan="6" style="text-align: center;">No records found.</td></tr>
-                <?php endif; ?>
-            </tbody>
-        </table>
+                    </thead>
+                    <tbody>
+                        <?php if ($result->num_rows > 0): ?>
+                            <?php while($row = $result->fetch_assoc()): ?>
+                                <tr>
+                                    <td><span class="fw-bold">#<?php echo $row['employee_id']; ?></span></td>
+                                    <td><?php echo htmlspecialchars($row['employee_name']); ?></td>
+                                    <td><span class="badge bg-light text-dark border"><?php echo htmlspecialchars($row['department']); ?></span></td>
+                                    <td>$<?php echo number_format($row['basic_salary'] ?? 0, 2); ?></td>
+                                    <td class="text-success fw-bold">$<?php echo number_format($row['net_salary'] ?? 0, 2); ?></td>
+                                    <td class="text-center">
+                                        <!-- Action buttons -->
+                                        <a href="add_salary.php?id=<?php echo $row['employee_id']; ?>" class="btn btn-sm btn-info text-white me-1">Add Salary</a>
+                                        <a href="report.php?id=<?php echo $row['employee_id']; ?>" class="btn btn-sm btn-warning text-dark me-1">Report</a>
+                                        <a href="delete.php?id=<?php echo $row['employee_id']; ?>" 
+                                           class="btn btn-sm btn-danger" 
+                                           onclick="return confirm('Sigurado ka bang gusto mong burahin si <?php echo htmlspecialchars($row['employee_name']); ?>?');">
+                                           Delete
+                                        </a>
+                                    </td>
+                                </tr>
+                            <?php endwhile; ?>
+                        <?php else: ?>
+                            <tr><td colspan="6" class="text-center text-muted py-4">No records found.</td></tr>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 </div>
 
+<!-- Local Bootstrap 5 JS Bundle -->
+<script src="assets/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+
+

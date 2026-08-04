@@ -4,44 +4,61 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Employee Salary</title>
+    <!-- Bootstrap 5 loaded via custom style.css -->
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body class="bg-light">
 
-<div class="card">
-    <h2>Add Salary Details</h2>
-    <p style="text-align: center; margin-bottom: 15px; color: #555;">
-        Employee: <strong><?php echo htmlspecialchars($employee['first_name'] . ' ' . $employee['last_name']); ?></strong>
-    </p>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow border-0 rounded-3">
+                <div class="card-header bg-success text-white text-center py-3">
+                    <h3 class="card-title mb-0 fw-bold">Add Salary Details</h3>
+                </div>
+                <div class="card-body p-4">
+                    <div class="alert alert-light border text-center mb-4">
+                        <small class="text-muted d-block">Employee Name</small>
+                        <strong class="fs-5 text-dark"><?php echo htmlspecialchars($employee['first_name'] . ' ' . $employee['last_name']); ?></strong>
+                    </div>
 
-    <!-- Ipapadala ang salary data sa add_salary.php -->
-    <form action="add_salary.php" method="POST">
-        <!-- Hidden input para madala ang employee_id -->
-        <input type="hidden" name="employee_id" value="<?php echo $employee['employee_id']; ?>">
+                    <!-- Ipapadala ang salary data sa add_salary.php -->
+                    <form action="add_salary.php" method="POST">
+                        <!-- Hidden input para madala ang employee_id -->
+                        <input type="hidden" name="employee_id" value="<?php echo $employee['employee_id']; ?>">
 
-        <div class="form-group">
-            <label>Basic Salary ($)</label>
-            <input type="number" step="0.01" name="basic_salary" placeholder="0.00" required>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Basic Salary ($)</label>
+                            <input type="number" step="0.01" name="basic_salary" class="form-control" placeholder="0.00" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Allowances ($)</label>
+                            <input type="number" step="0.01" name="allowances" class="form-control" placeholder="0.00" value="0.00">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Deductions ($)</label>
+                            <input type="number" step="0.01" name="deductions" class="form-control" placeholder="0.00" value="0.00">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Payment Date</label>
+                            <input type="date" name="payment_date" class="form-control" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100 py-2 fw-bold shadow-sm">Save Salary</button>
+                        <a href="dashboard.php" class="btn btn-outline-secondary w-100 mt-2 py-2">Back to Dashboard</a>
+                    </form>
+                </div>
+            </div>
         </div>
-
-        <div class="form-group">
-            <label>Allowances ($)</label>
-            <input type="number" step="0.01" name="allowances" placeholder="0.00" value="0.00">
-        </div>
-
-        <div class="form-group">
-            <label>Deductions ($)</label>
-            <input type="number" step="0.01" name="deductions" placeholder="0.00" value="0.00">
-        </div>
-
-        <div class="form-group">
-            <label>Payment Date</label>
-            <input type="date" name="payment_date" required>
-        </div>
-
-        <button type="submit">Save Salary</button>
-    </form>
+    </div>
 </div>
 
+<!-- Local Bootstrap 5 JS Bundle -->
+<script src="assets/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+
+
