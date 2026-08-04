@@ -4,49 +4,64 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Employee</title>
+    <!-- Bootstrap 5 loaded via custom style.css -->
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body class="bg-light">
 
-<div class="card">
-    <h2>Add New Employee</h2>
-    
-    <!-- Ipapadala ang data sa index.php -->
-    <form action="index.php" method="POST">
-        <div class="form-group">
-            <label>First Name</label>
-            <input type="text" name="first_name" required>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow border-0 rounded-3">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h3 class="card-title mb-0 fw-bold">Add New Employee</h3>
+                </div>
+                <div class="card-body p-4">
+                    <!-- Ipapadala ang data sa index.php -->
+                    <form action="index.php" method="POST">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">First Name</label>
+                            <input type="text" name="first_name" class="form-control" placeholder="Enter first name" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Last Name</label>
+                            <input type="text" name="last_name" class="form-control" placeholder="Enter last name" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Email Address</label>
+                            <input type="email" name="email" class="form-control" placeholder="name@example.com" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Hire Date</label>
+                            <input type="date" name="hire_date" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Department</label>
+                            <select name="department" class="form-select" required>
+                                <option value="">Select Department</option>
+                                <option value="Engineering">Engineering</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="HR">HR</option>
+                                <option value="Finance">Finance</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold shadow-sm">Save Employee</button>
+                        <a href="dashboard.php" class="btn btn-outline-secondary w-100 mt-2 py-2">Back to Dashboard</a>
+                    </form>
+                </div>
+            </div>
         </div>
-
-        <div class="form-group">
-            <label>Last Name</label>
-            <input type="text" name="last_name" required>
-        </div>
-
-        <div class="form-group">
-            <label>Email Address</label>
-            <input type="email" name="email" required>
-        </div>
-
-        <div class="form-group">
-            <label>Hire Date</label>
-            <input type="date" name="hire_date" required>
-        </div>
-
-        <div class="form-group">
-            <label>Department</label>
-            <select name="department" required>
-                <option value="">Select Department</option>
-                <option value="Engineering">Engineering</option>
-                <option value="Marketing">Marketing</option>
-                <option value="HR">HR</option>
-                <option value="Finance">Finance</option>
-            </select>
-        </div>
-
-        <button type="submit">Save Employee</button>
-    </form>
+    </div>
 </div>
 
+<!-- Local Bootstrap 5 JS Bundle -->
+<script src="assets/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+
+
