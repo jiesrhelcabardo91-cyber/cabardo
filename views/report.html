@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary Report - <?php echo htmlspecialchars($data['employee_name']); ?></title>
+    <!-- Bootstrap 5 loaded via custom style.css -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        /* Specific Styles for Printable Report */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; padding: 0 !important; }
+            .card { box-shadow: none !important; border: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-9 col-lg-8">
+            
+            <div class="mb-3 no-print">
+                <a href="dashboard.php" class="btn btn-outline-secondary btn-lg px-4 fw-semibold">← Back to Dashboard</a>
+            </div>
+
+            <div class="card shadow-lg border-0 rounded-4 p-4 p-md-5">
+                <div class="text-center border-bottom pb-4 mb-4">
+                    <h2 class="h3 text-primary fw-bold mb-1">📋 EMPLOYEE SALARY REPORT</h2>
+                    <p class="text-muted fs-6 mb-0">Company Payroll System</p>
+                </div>
+
+                <h4 class="fw-bold mb-3 text-dark">Employee Details</h4>
+                <div class="table-responsive mb-4">
+                    <table class="table table-bordered fs-6 align-middle">
+                        <tbody>
+                            <tr>
+                                <th class="bg-light py-3 px-3" style="width: 35%;">Employee ID</th>
+                                <td class="py-3 px-3 fw-bold">#<?php echo $data['employee_id']; ?></td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light py-3 px-3">Full Name</th>
+                                <td class="py-3 px-3 fw-bold text-dark fs-5"><?php echo htmlspecialchars($data['employee_name']); ?></td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light py-3 px-3">Department</th>
+                                <td class="py-3 px-3"><span class="badge bg-primary-subtle text-primary border fs-6 px-3 py-2"><?php echo htmlspecialchars($data['department']); ?></span></td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light py-3 px-3">Email</th>
+                                <td class="py-3 px-3"><?php echo htmlspecialchars($data['email']); ?></td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light py-3 px-3">Hire Date</th>
+                                <td class="py-3 px-3"><?php echo $data['hire_date']; ?></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4 class="fw-bold mb-3 text-dark">Salary Breakdown</h4>
+                <div class="table-responsive mb-4">
+                    <table class="table table-striped align-middle fs-6">
+                        <tbody>
+                            <tr>
+                                <td class="py-3 px-3">Basic Salary</td>
+                                <td class="py-3 px-3 text-end fw-semibold">$<?php echo number_format($data['basic_salary'] ?? 0, 2); ?></td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-3">Allowances (+)</td>
+                                <td class="py-3 px-3 text-end text-success fw-semibold">+$<?php echo number_format($data['allowances'] ?? 0, 2); ?></td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-3">Deductions (-)</td>
+                                <td class="py-3 px-3 text-end text-danger fw-semibold">-$<?php echo number_format($data['deductions'] ?? 0, 2); ?></td>
+                            </tr>
+                            <tr class="table-success fs-4 fw-bold">
+                                <td class="py-3 px-3">Net Take-Home Salary</td>
+                                <td class="py-3 px-3 text-end text-success">$<?php echo number_format($data['net_salary'] ?? 0, 2); ?></td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-3">Payment Date</td>
+                                <td class="py-3 px-3 text-end text-muted"><?php echo $data['payment_date'] ?? 'N/A'; ?></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="no-print mt-3">
+                    <button onclick="window.print()" class="btn btn-primary btn-lg w-100 py-3 fw-bold shadow-sm">🖨️ Print / Save as PDF</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Local Bootstrap 5 JS Bundle -->
+<script src="assets/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+

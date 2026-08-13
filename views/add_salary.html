@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Employee Salary</title>
+    <!-- Bootstrap 5 loaded via custom style.css -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-7">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-success text-white text-center py-4">
+                    <h2 class="card-title mb-0 fw-bold fs-3">💵 Add Salary Details</h2>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <div class="alert alert-light border text-center mb-4 py-3 shadow-sm">
+                        <small class="text-muted d-block uppercase fw-bold">Employee Name</small>
+                        <strong class="fs-4 text-dark"><?php echo htmlspecialchars($employee['first_name'] . ' ' . $employee['last_name']); ?></strong>
+                    </div>
+
+                    <!-- Ipapadala ang salary data sa add_salary.php -->
+                    <form action="add_salary.php" method="POST">
+                        <!-- Hidden input para madala ang employee_id -->
+                        <input type="hidden" name="employee_id" value="<?php echo $employee['employee_id']; ?>">
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold fs-6">Basic Salary ($)</label>
+                            <input type="number" step="0.01" name="basic_salary" id="basic_salary" class="form-control form-control-lg" placeholder="0.00" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold fs-6">Allowances ($)</label>
+                            <input type="number" step="0.01" name="allowances" id="allowances" class="form-control form-control-lg" placeholder="0.00" value="0.00">
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold fs-6">Deductions ($)</label>
+                            <input type="number" step="0.01" name="deductions" id="deductions" class="form-control form-control-lg" placeholder="0.00" value="0.00">
+                        </div>
+
+                        <!-- Live Net Salary Calculator Badge -->
+                        <div class="card bg-success-subtle border-success border-2 text-center mb-4 py-3 shadow-sm rounded-3">
+                            <small class="text-uppercase fw-bold text-success-emphasis d-block mb-1">⚡ Live Estimated Net Salary</small>
+                            <strong class="fs-2 text-success" id="net_salary_preview">$0.00</strong>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold fs-6">Payment Date</label>
+                            <input type="date" name="payment_date" class="form-control form-control-lg" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-lg w-100 py-3 fw-bold shadow-sm mb-3">Save Salary</button>
+                        <a href="dashboard.php" class="btn btn-outline-secondary btn-lg w-100 py-2">Back to Dashboard</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Local Bootstrap 5 JS Bundle -->
+<script src="assets/js/bootstrap.bundle.min.js"></script>
+
+<!-- Live Net Salary Calculator JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const basicInput = document.getElementById('basic_salary');
+    const allowancesInput = document.getElementById('allowances');
+    const deductionsInput = document.getElementById('deductions');
+    const netPreview = document.getElementById('net_salary_preview');
+
+    function calculateNetSalary() {
+        const basic = parseFloat(basicInput.value) || 0;
+        const allowances = parseFloat(allowancesInput.value) || 0;
+        const deductions = parseFloat(deductionsInput.value) || 0;
+
+        const net = Math.max(0, (basic + allowances) - deductions);
+        netPreview.textContent = '$' + net.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    [basicInput, allowancesInput, deductionsInput].forEach(input => {
+        if (input) {
+            input.addEventListener('input', calculateNetSalary);
+        }
+    });
+
+    calculateNetSalary();
+});
+</script>
+</body>
+</html>
+
+

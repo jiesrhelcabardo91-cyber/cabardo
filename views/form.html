@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Employee</title>
+    <!-- Bootstrap 5 loaded via custom style.css -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-7">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h2 class="card-title mb-0 fw-bold fs-3">➕ Add New Employee</h2>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <!-- Ipapadala ang data sa index.php -->
+                    <form action="index.php" method="POST">
+                        <div class="mb-4">
+                            <label class="form-label fw-bold fs-6">First Name</label>
+                            <input type="text" name="first_name" class="form-control form-control-lg" placeholder="Enter first name" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold fs-6">Last Name</label>
+                            <input type="text" name="last_name" class="form-control form-control-lg" placeholder="Enter last name" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold fs-6">Email Address</label>
+                            <input type="email" name="email" class="form-control form-control-lg" placeholder="name@example.com" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold fs-6">Hire Date</label>
+                            <input type="date" name="hire_date" class="form-control form-control-lg" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold fs-6">Department</label>
+                            <select name="department" class="form-select form-select-lg" required>
+                                <option value="">Select Department</option>
+                                <option value="Engineering">Engineering</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="HR">HR</option>
+                                <option value="Finance">Finance</option>
+                                <option value="IT Department">IT Department</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100 py-3 fw-bold shadow-sm mb-3">Save Employee</button>
+                        <a href="dashboard.php" class="btn btn-outline-secondary btn-lg w-100 py-2">Back to Dashboard</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Local Bootstrap 5 JS Bundle -->
+<script src="assets/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
