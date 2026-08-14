@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 5 - Student Registration Preview</title>
+    <!-- Bootstrap 5 loaded via custom style.css -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-light">
+
+<!-- Navigation Menu -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm mb-4">
+    <div class="container-xl">
+        <a class="navbar-brand fw-bold fs-4 text-primary" href="dashboard.php">💼 Payroll & Student Portal</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto fs-6">
+                <li class="nav-item me-2">
+                    <a class="nav-link px-3" href="dashboard.php">📊 Dashboard</a>
+                </li>
+                <li class="nav-item me-2">
+                    <a class="nav-link px-3" href="index.php">➕ Add Employee</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active fw-bold px-3 text-warning border-bottom border-warning border-2" href="task5.php">🎓 Student Preview</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container-xl py-3">
+    <div class="row justify-content-center">
+        <div class="col-md-9 col-lg-8">
+
+            <!-- Page Title -->
+            <div class="text-center mb-4">
+                <h1 class="h2 text-primary fw-bold">🎓 Student Registration Preview</h1>
+                <p class="text-muted fs-6">Enter student registration details below to process and calculate preview data dynamically via JavaScript.</p>
+            </div>
+
+            <!-- Validation Error Alert (Hidden by default) -->
+            <div id="errorAlert" class="alert alert-danger alert-dismissible fade show d-none shadow-sm rounded-3 mb-4" role="alert">
+                <strong class="fs-6">⚠️ Validation Error:</strong> <span id="errorMessage">Please complete all required fields.</span>
+            </div>
+
+            <!-- Form Card -->
+            <div class="card shadow-lg border-0 rounded-4 mb-4">
+                <div class="card-header bg-primary text-white py-3 px-4">
+                    <h3 class="card-title mb-0 fs-5 fw-bold">📝 Registration Form</h3>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <form id="registrationForm" onsubmit="event.preventDefault();">
+                        
+                        <!-- Field 1: Student Name -->
+                        <div class="mb-4">
+                            <label for="studentName" class="form-label fw-bold fs-6">Student Full Name <span class="text-danger">*</span></label>
+                            <input type="text" id="studentName" class="form-control form-control-lg" placeholder="e.g. Juan Dela Cruz">
+                        </div>
+
+                        <!-- Field 2: Course -->
+                        <div class="mb-4">
+                            <label for="course" class="form-label fw-bold fs-6">Course / Major <span class="text-danger">*</span></label>
+                            <select id="course" class="form-select form-select-lg">
+                                <option value="">-- Select Course --</option>
+                                <option value="BS Computer Science">BS Computer Science (BSCS)</option>
+                                <option value="BS Information Technology">BS Information Technology (BSIT)</option>
+                                <option value="BS Business Administration">BS Business Administration (BSBA)</option>
+                                <option value="BS Engineering">BS Engineering (BSE)</option>
+                            </select>
+                        </div>
+
+                        <!-- Field 3: Year Level -->
+                        <div class="mb-4">
+                            <label for="yearLevel" class="form-label fw-bold fs-6">Year Level <span class="text-danger">*</span></label>
+                            <select id="yearLevel" class="form-select form-select-lg">
+                                <option value="">-- Select Year Level --</option>
+                                <option value="1st Year">1st Year (Freshman)</option>
+                                <option value="2nd Year">2nd Year (Sophomore)</option>
+                                <option value="3rd Year">3rd Year (Junior)</option>
+                                <option value="4th Year">4th Year (Senior)</option>
+                            </select>
+                        </div>
+
+                        <!-- Field 4: Enrolled Units -->
+                        <div class="mb-4">
+                            <label for="unitsEnrolled" class="form-label fw-bold fs-6">Total Units Enrolled <span class="text-danger">*</span></label>
+                            <input type="number" id="unitsEnrolled" class="form-control form-control-lg" min="1" max="30" placeholder="e.g. 21">
+                            <div class="form-text">Rate: ₱1,250 per unit + ₱2,500 base registration fee.</div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="button" onclick="processStudentData()" class="btn btn-primary btn-lg flex-fill py-3 fw-bold shadow-sm">
+                                🔍 Process & Preview Registration
+                            </button>
+                            <button type="button" onclick="resetRegistrationForm()" class="btn btn-outline-secondary btn-lg py-3 px-4">
+                                🔄 Reset
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            <!-- Dynamic Result Card (Hidden by default, shown by JS) -->
+            <div id="previewCard" class="card border-0 shadow-lg rounded-4 overflow-hidden d-none mb-5">
+                <div class="card-header bg-success text-white py-3 px-4 d-flex justify-content-between align-items-center">
+                    <h3 class="card-title mb-0 fs-5 fw-bold">📋 Student Registration Preview</h3>
+                    <span class="badge bg-white text-success fw-bold fs-6">Status: Verified</span>
+                </div>
+                <div class="card-body p-4 p-md-5 bg-white">
+                    
+                    <!-- Dynamic Confirmation Message -->
+                    <div id="confirmationBanner" class="alert alert-success border-success text-center py-3 mb-4 shadow-sm">
+                        <strong id="confirmationText" class="fs-5">✅ Student Registration processed successfully!</strong>
+                    </div>
+
+                    <!-- Summary Data Table -->
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered align-middle fs-6">
+                            <tbody>
+                                <tr>
+                                    <th class="bg-light py-3 px-3" style="width: 35%;">Student Name</th>
+                                    <td id="previewName" class="py-3 px-3 fw-bold text-dark fs-5">--</td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-light py-3 px-3">Course / Major</th>
+                                    <td id="previewCourse" class="py-3 px-3 fw-semibold text-primary">--</td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-light py-3 px-3">Year Level</th>
+                                    <td id="previewYear" class="py-3 px-3"><span id="previewYearBadge" class="badge bg-secondary fs-6 px-3 py-2">--</span></td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-light py-3 px-3">Enrolled Units</th>
+                                    <td id="previewUnits" class="py-3 px-3 fw-bold">--</td>
+                                </tr>
+                                <tr class="table-success fs-4">
+                                    <th class="py-3 px-3 text-success-emphasis fw-bold">Computed Estimated Tuition Fee</th>
+                                    <td id="previewFee" class="py-3 px-3 fw-bold text-success">₱0.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="text-center">
+                        <small class="text-muted">Generated dynamically using Client-Side JavaScript without reloading the page.</small>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Local Bootstrap 5 JS Bundle -->
+<script src="assets/js/bootstrap.bundle.min.js"></script>
+
+<!-- Task 5 JavaScript Processing Logic -->
+<script>
+function processStudentData() {
+    // 1. Get DOM Input Elements
+    const nameInput = document.getElementById('studentName');
+    const courseInput = document.getElementById('course');
+    const yearInput = document.getElementById('yearLevel');
+    const unitsInput = document.getElementById('unitsEnrolled');
+
+    const errorAlert = document.getElementById('errorAlert');
+    const errorMessage = document.getElementById('errorMessage');
+    const previewCard = document.getElementById('previewCard');
+
+    // Values
+    const name = nameInput.value.trim();
+    const course = courseInput.value.trim();
+    const year = yearInput.value.trim();
+    const units = parseInt(unitsInput.value) || 0;
+
+    // 2. JavaScript Feature 1: Validate Required Fields
+    if (!name || !course || !year || !units || units <= 0) {
+        errorMessage.textContent = 'Please fill out all required fields correctly (Units must be greater than 0).';
+        errorAlert.classList.remove('d-none');
+        previewCard.classList.add('d-none');
+        return;
+    }
+
+    // Hide error alert if valid
+    errorAlert.classList.add('d-none');
+
+    // 3. JavaScript Feature 2: Compute Value based on user input
+    // Rate: ₱1,250 per unit + ₱2,500 base registration fee
+    const baseFee = 2500;
+    const ratePerUnit = 1250;
+    const computedTotalFee = baseFee + (units * ratePerUnit);
+
+    // 4. JavaScript Feature 3: Dynamically Change Text & Page Content
+    document.getElementById('previewName').textContent = name;
+    document.getElementById('previewCourse').textContent = course;
+    document.getElementById('previewYearBadge').textContent = year;
+    document.getElementById('previewUnits').textContent = units + ' Units';
+    document.getElementById('previewFee').textContent = '₱' + computedTotalFee.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    // 5. JavaScript Feature 4: Display Confirmation Message Dynamically
+    document.getElementById('confirmationText').textContent = '✅ Registration preview for ' + name + ' generated successfully!';
+
+    // 6. JavaScript Feature 5: Show Dynamic Result Element (unhide preview card)
+    previewCard.classList.remove('d-none');
+
+    // Smooth scroll down to result preview
+    previewCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function resetRegistrationForm() {
+    document.getElementById('registrationForm').reset();
+    document.getElementById('errorAlert').classList.add('d-none');
+    document.getElementById('previewCard').classList.add('d-none');
+}
+</script>
+
+</body>
+</html>

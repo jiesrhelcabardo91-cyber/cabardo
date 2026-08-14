@@ -3,112 +3,377 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Employee Dashboard</title>
+    <title>Modern Employee Dashboard</title>
     <!-- Bootstrap 5 loaded via custom style.css -->
     <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        /* Custom Modern Dashboard Styles */
+        :root {
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            --gradient-primary: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            --gradient-success: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            --gradient-purple: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%);
+            --gradient-amber: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+        }
+
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Dark Mode Theme Overrides */
+        body.dark-mode {
+            background-color: #0f172a !important;
+            color: #f8fafc !important;
+        }
+        body.dark-mode .bg-white {
+            background-color: #1e293b !important;
+            color: #f8fafc !important;
+        }
+        body.dark-mode .card {
+            background-color: #1e293b !important;
+            color: #f8fafc !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .table {
+            color: #f8fafc !important;
+        }
+        body.dark-mode .table-striped>tbody>tr:nth-of-type(odd)>* {
+            background-color: rgba(255, 255, 255, 0.03) !important;
+            color: #f8fafc !important;
+        }
+        body.dark-mode .form-control, body.dark-mode .form-select, body.dark-mode .input-group-text {
+            background-color: #334155 !important;
+            color: #f8fafc !important;
+            border-color: #475569 !important;
+        }
+        body.dark-mode .form-control::placeholder {
+            color: #94a3b8 !important;
+        }
+
+        .metric-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .metric-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-icon-wrapper {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+        }
+
+        .avatar-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            color: #1e293b;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+        }
+
+        .table th.sortable {
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.2s;
+        }
+        .table th.sortable:hover {
+            background-color: #334155 !important;
+        }
+    </style>
 </head>
 <body class="bg-light">
 
-<div class="container-xl py-4">
-    <!-- Header -->
+<!-- Top Navigation Header -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm mb-4">
+    <div class="container-xl">
+        <a class="navbar-brand fw-bold fs-4 text-primary" href="dashboard.php">💼 Payroll & HR Portal</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto fs-6">
+                <li class="nav-item">
+                    <a class="nav-link active fw-bold border-bottom border-primary border-2 px-3" href="dashboard.php">📊 Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="index.php">➕ Add Employee</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3 text-warning" href="task5.php">🎓 Student Preview</a>
+                </li>
+            </ul>
+
+            <!-- Header Right: Live Clock & Dark Mode Switch -->
+            <div class="d-flex align-items-center gap-3 mt-2 mt-lg-0">
+                <span id="liveClock" class="badge bg-secondary-subtle text-light fs-6 py-2 px-3 border border-secondary">🕒 Loading time...</span>
+                <button id="themeToggleBtn" onclick="toggleDarkMode()" class="btn btn-outline-light btn-sm px-3 py-2 fw-semibold">
+                    🌙 Dark Mode
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container-xl pb-5">
+
+    <!-- Header Action Banner -->
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 bg-white p-4 rounded-4 shadow-sm">
         <div>
-            <h1 class="h2 text-primary mb-1 fw-bold">💼 Employee Salary Dashboard</h1>
-            <span class="badge bg-secondary fs-6 px-3 py-2 mt-1">Total Employees: <?php echo $total_employees; ?></span>
+            <h1 class="h2 text-primary mb-1 fw-bold">📊 Payroll Management Dashboard</h1>
+            <p class="text-muted mb-0 fs-6">Real-time Overview of Employees, Payroll Analytics, & Salary Statements</p>
         </div>
-        <a href="index.php" class="btn btn-primary btn-lg shadow-sm fw-bold px-4 py-2 mt-2 mt-md-0">➕ Add New Employee</a>
+        <div class="d-flex flex-wrap gap-2 mt-3 mt-md-0">
+            <button onclick="exportTableToCSV('employee_payroll_data.csv')" class="btn btn-outline-success btn-lg fw-bold px-3 py-2">
+                📥 Export CSV
+            </button>
+            <a href="index.php" class="btn btn-primary btn-lg shadow-sm fw-bold px-4 py-2">
+                ➕ Add New Employee
+            </a>
+        </div>
     </div>
 
-    <!-- Search & Filter Controls Bar -->
-    <div class="card border-0 shadow-sm rounded-4 p-3 mb-4 bg-white">
-        <div class="row g-3 align-items-center">
-            <div class="col-md-7">
-                <div class="input-group input-group-lg">
-                    <span class="input-group-text bg-light border-end-0 fs-5">🔍</span>
-                    <input type="text" id="dashboardSearch" class="form-control bg-light border-start-0 fs-6" placeholder="Search by employee name, ID, or department...">
+    <!-- 1. Interactive Analytics KPI Grid -->
+    <div class="row g-3 mb-4">
+        
+        <!-- Total Employees Card -->
+        <div class="col-sm-6 col-lg-3">
+            <div class="card metric-card bg-white p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-muted fw-bold text-uppercase fs-7 d-block mb-1">Total Employees</span>
+                        <h2 class="h1 fw-bold mb-0 text-dark"><?php echo $total_employees; ?></h2>
+                        <small class="text-success fw-semibold">Active Staff Records</small>
+                    </div>
+                    <div class="stat-icon-wrapper text-white" style="background: var(--gradient-primary);">
+                        👥
+                    </div>
                 </div>
             </div>
-            <div class="col-md-5">
+        </div>
+
+        <!-- Total Monthly Payroll Card -->
+        <div class="col-sm-6 col-lg-3">
+            <div class="card metric-card bg-white p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-muted fw-bold text-uppercase fs-7 d-block mb-1">Monthly Payroll</span>
+                        <h2 class="h2 fw-bold mb-0 text-success">₱<?php echo number_format($total_payroll, 2); ?></h2>
+                        <small class="text-muted fw-semibold">Net Payout Total</small>
+                    </div>
+                    <div class="stat-icon-wrapper text-white" style="background: var(--gradient-success);">
+                        💰
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Average Salary Card -->
+        <div class="col-sm-6 col-lg-3">
+            <div class="card metric-card bg-white p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-muted fw-bold text-uppercase fs-7 d-block mb-1">Average Net Salary</span>
+                        <h2 class="h2 fw-bold mb-0 text-primary">₱<?php echo number_format($avg_salary, 2); ?></h2>
+                        <small class="text-muted fw-semibold">Per Employee Avg</small>
+                    </div>
+                    <div class="stat-icon-wrapper text-white" style="background: var(--gradient-purple);">
+                        📈
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Active Departments Card -->
+        <div class="col-sm-6 col-lg-3">
+            <div class="card metric-card bg-white p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-muted fw-bold text-uppercase fs-7 d-block mb-1">Departments</span>
+                        <h2 class="h1 fw-bold mb-0 text-amber" style="color: #d97706;"><?php echo $total_departments; ?></h2>
+                        <small class="text-muted fw-semibold">Active Work Groups</small>
+                    </div>
+                    <div class="stat-icon-wrapper text-white" style="background: var(--gradient-amber);">
+                        🏢
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 2. Search, Filter, and Sorting Control Bar -->
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white">
+        <div class="row g-3 align-items-center">
+            
+            <!-- Real-time Live Search Input -->
+            <div class="col-lg-5">
+                <label for="dashboardSearch" class="form-label fw-bold text-muted small text-uppercase mb-1">Search Records</label>
+                <div class="input-group input-group-lg">
+                    <span class="input-group-text bg-light border-end-0 fs-5">🔍</span>
+                    <input type="text" id="dashboardSearch" class="form-control bg-light border-start-0 fs-6" placeholder="Search by name, ID, or department...">
+                    <button type="button" onclick="clearSearch()" class="btn btn-outline-secondary btn-sm px-3" title="Clear Search">✕</button>
+                </div>
+            </div>
+
+            <!-- Department Filter Select -->
+            <div class="col-sm-6 col-lg-4">
+                <label for="departmentFilter" class="form-label fw-bold text-muted small text-uppercase mb-1">Filter Department</label>
                 <div class="input-group input-group-lg">
                     <span class="input-group-text bg-light border-end-0 fs-5">🏢</span>
                     <select id="departmentFilter" class="form-select bg-light border-start-0 fs-6">
                         <option value="">All Departments</option>
                         <option value="Engineering">Engineering</option>
+                        <option value="IT Department">IT Department</option>
                         <option value="Marketing">Marketing</option>
                         <option value="HR">HR</option>
                         <option value="Finance">Finance</option>
-                        <option value="IT Department">IT Department</option>
                     </select>
                 </div>
             </div>
+
+            <!-- Dynamic Sort Select -->
+            <div class="col-sm-6 col-lg-3">
+                <label for="sortBySelect" class="form-label fw-bold text-muted small text-uppercase mb-1">Sort By</label>
+                <select id="sortBySelect" onchange="applySortFromDropdown()" class="form-select form-select-lg fs-6 bg-light">
+                    <option value="id-asc">ID (Ascending)</option>
+                    <option value="id-desc">ID (Descending)</option>
+                    <option value="name-asc">Name (A-Z)</option>
+                    <option value="name-desc">Name (Z-A)</option>
+                    <option value="salary-desc">Highest Net Salary</option>
+                    <option value="salary-asc">Lowest Net Salary</option>
+                </select>
+            </div>
+
         </div>
     </div>
 
-    <!-- Table Container -->
-    <div class="card border-0 shadow rounded-4 overflow-hidden">
+    <!-- 3. Employee Data Table Container -->
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden mb-4">
+        <div class="card-header bg-dark text-white py-3 px-4 d-flex justify-content-between align-items-center">
+            <h3 class="card-title mb-0 fs-5 fw-bold">👥 Employee Roster & Salary Breakdown</h3>
+            <span id="filteredCounter" class="badge bg-primary fs-6 px-3 py-2">Showing <?php echo $total_employees; ?> Records</span>
+        </div>
         <div class="card-body p-0">
             <div class="table-responsive">
-                <table class="table table-striped table-hover align-middle mb-0 fs-6">
+                <table class="table table-striped table-hover align-middle mb-0 fs-6" id="payrollTable">
                     <thead class="table-dark fs-6">
                         <tr>
-                            <th class="py-3 px-3">ID</th>
-                            <th class="py-3 px-3">Name</th>
-                            <th class="py-3 px-3">Department</th>
-                            <th class="py-3 px-3">Basic Salary</th>
-                            <th class="py-3 px-3">Net Salary</th>
+                            <th class="py-3 px-3 sortable" onclick="sortTableByColumn(0)">ID <span id="sortIcon0">↕</span></th>
+                            <th class="py-3 px-3 sortable" onclick="sortTableByColumn(1)">Employee Name <span id="sortIcon1">↕</span></th>
+                            <th class="py-3 px-3 sortable" onclick="sortTableByColumn(2)">Department <span id="sortIcon2">↕</span></th>
+                            <th class="py-3 px-3 sortable" onclick="sortTableByColumn(3)">Basic Salary <span id="sortIcon3">↕</span></th>
+                            <th class="py-3 px-3 sortable" onclick="sortTableByColumn(4)">Net Take-Home <span id="sortIcon4">↕</span></th>
                             <th class="py-3 px-3 text-center">Actions</th>
                         </tr>
                     </thead>
                     <tbody id="employeeTableBody">
-                        <?php if ($result->num_rows > 0): ?>
+                        <?php if ($result && $result->num_rows > 0): ?>
                             <?php while($row = $result->fetch_assoc()): ?>
-                                <tr>
+                                <?php 
+                                    $nameParts = explode(' ', $row['employee_name']);
+                                    $initials = strtoupper(substr($nameParts[0] ?? 'E', 0, 1) . substr($nameParts[1] ?? '', 0, 1));
+                                ?>
+                                <tr data-id="<?php echo $row['employee_id']; ?>" data-salary="<?php echo floatval($row['net_salary'] ?? 0); ?>">
                                     <td class="py-3 px-3"><span class="fw-bold text-secondary">#<?php echo $row['employee_id']; ?></span></td>
-                                    <td class="py-3 px-3 fw-bold text-dark fs-6"><?php echo htmlspecialchars($row['employee_name']); ?></td>
-                                    <td class="py-3 px-3"><span class="badge bg-primary-subtle text-primary border border-primary-subtle fs-6 px-3 py-2"><?php echo htmlspecialchars($row['department']); ?></span></td>
-                                    <td class="py-3 px-3 fs-6">₱<?php echo number_format($row['basic_salary'] ?? 0, 2); ?></td>
+                                    <td class="py-3 px-3">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="avatar-circle"><?php echo $initials; ?></div>
+                                            <div>
+                                                <strong class="text-dark fs-6 d-block"><?php echo htmlspecialchars($row['employee_name']); ?></strong>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-3 px-3">
+                                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle fs-6 px-3 py-2">
+                                            <?php echo htmlspecialchars($row['department']); ?>
+                                        </span>
+                                    </td>
+                                    <td class="py-3 px-3 fs-6 fw-semibold">₱<?php echo number_format($row['basic_salary'] ?? 0, 2); ?></td>
                                     <td class="py-3 px-3 text-success fw-bold fs-6">₱<?php echo number_format($row['net_salary'] ?? 0, 2); ?></td>
                                     <td class="py-3 px-3 text-center">
-                                        <!-- Action buttons -->
-                                        <a href="add_salary.php?id=<?php echo $row['employee_id']; ?>" class="btn btn-sm btn-info text-white me-1 px-3 py-2 fw-semibold">💵 Add Salary</a>
-                                        <a href="report.php?id=<?php echo $row['employee_id']; ?>" class="btn btn-sm btn-warning text-dark me-1 px-3 py-2 fw-semibold">📄 Report</a>
-                                        <a href="delete.php?id=<?php echo $row['employee_id']; ?>" 
-                                           class="btn btn-sm btn-danger px-3 py-2 fw-semibold" 
-                                           onclick="return confirm('Sigurado ka bang gusto mong burahin si <?php echo htmlspecialchars($row['employee_name']); ?>?');">
-                                           🗑️ Delete
-                                        </a>
+                                        <div class="d-inline-flex gap-1">
+                                            <a href="add_salary.php?id=<?php echo $row['employee_id']; ?>" class="btn btn-sm btn-info text-white px-3 py-2 fw-semibold" title="Manage Salary">
+                                                💵 Add Salary
+                                            </a>
+                                            <a href="report.php?id=<?php echo $row['employee_id']; ?>" class="btn btn-sm btn-warning text-dark px-3 py-2 fw-semibold" title="View Payslip Report">
+                                                📄 Report
+                                            </a>
+                                            <a href="delete.php?id=<?php echo $row['employee_id']; ?>" 
+                                               class="btn btn-sm btn-danger px-3 py-2 fw-semibold" 
+                                               onclick="return confirm('Are you sure you want to delete employee <?php echo htmlspecialchars($row['employee_name']); ?>?');">
+                                               🗑️ Delete
+                                            </a>
+                                        </div>
                                     </td>
                                 </tr>
                             <?php endwhile; ?>
                         <?php else: ?>
-                            <tr><td colspan="6" class="text-center text-muted py-5 fs-5">No employee records found. Click "+ Add New Employee" to get started!</td></tr>
+                            <tr id="emptyDbRow"><td colspan="6" class="text-center text-muted py-5 fs-5">No employee records found. Click "+ Add New Employee" to get started!</td></tr>
                         <?php endif; ?>
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
+
 </div>
 
 <!-- Local Bootstrap 5 JS Bundle -->
 <script src="assets/js/bootstrap.bundle.min.js"></script>
 
-<!-- Real-Time Search & Filter JavaScript -->
+<!-- Interactive Modern Dashboard JavaScript Engine -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+
+    // 1. Live Clock Functionality
+    function updateClock() {
+        const now = new Date();
+        const options = { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+        const clockEl = document.getElementById('liveClock');
+        if (clockEl) {
+            clockEl.textContent = '🕒 ' + now.toLocaleDateString('en-US', options);
+        }
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // 2. Load Dark Mode Preference
+    if (localStorage.getItem('dashboardTheme') === 'dark') {
+        document.body.classList.add('dark-mode');
+        const btn = document.getElementById('themeToggleBtn');
+        if (btn) btn.textContent = '☀️ Light Mode';
+    }
+
+    // 3. Real-Time Search & Filter Engine
     const searchInput = document.getElementById('dashboardSearch');
     const deptSelect = document.getElementById('departmentFilter');
     const tableBody = document.getElementById('employeeTableBody');
-
-    if (!tableBody) return;
+    const filteredCounter = document.getElementById('filteredCounter');
 
     function filterTable() {
-        const query = searchInput.value.toLowerCase().trim();
-        const selectedDept = deptSelect.value.toLowerCase().trim();
+        if (!tableBody) return;
+
+        const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+        const selectedDept = deptSelect ? deptSelect.value.toLowerCase().trim() : '';
         const rows = tableBody.querySelectorAll('tr:not(.no-results-row)');
         let visibleCount = 0;
 
         rows.forEach(row => {
+            if (row.id === 'emptyDbRow') return;
+
             const text = row.innerText.toLowerCase();
             const matchesQuery = !query || text.includes(query);
             const matchesDept = !selectedDept || text.includes(selectedDept);
@@ -121,14 +386,19 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
 
-        // Handle "No matching results" display
+        // Update Filtered Count Badge
+        if (filteredCounter) {
+            filteredCounter.textContent = 'Showing ' + visibleCount + ' Records';
+        }
+
+        // Display "No matching results" dynamically
         let noResultsRow = document.getElementById('noResultsRow');
         if (visibleCount === 0 && rows.length > 0) {
             if (!noResultsRow) {
                 noResultsRow = document.createElement('tr');
                 noResultsRow.id = 'noResultsRow';
                 noResultsRow.className = 'no-results-row';
-                noResultsRow.innerHTML = '<td colspan="6" class="text-center text-muted py-5 fs-5">🔍 No employees match your search criteria.</td>';
+                noResultsRow.innerHTML = '<td colspan="6" class="text-center text-muted py-5 fs-5">🔍 No employee records match your search query.</td>';
                 tableBody.appendChild(noResultsRow);
             }
             noResultsRow.style.display = '';
@@ -144,9 +414,120 @@ document.addEventListener('DOMContentLoaded', function() {
     if (deptSelect) {
         deptSelect.addEventListener('change', filterTable);
     }
+
 });
+
+// Dark Mode Toggle Function
+function toggleDarkMode() {
+    const isDark = document.body.classList.toggle('dark-mode');
+    const btn = document.getElementById('themeToggleBtn');
+    if (isDark) {
+        btn.textContent = '☀️ Light Mode';
+        localStorage.setItem('dashboardTheme', 'dark');
+    } else {
+        btn.textContent = '🌙 Dark Mode';
+        localStorage.setItem('dashboardTheme', 'light');
+    }
+}
+
+// Clear Search Input
+function clearSearch() {
+    const searchInput = document.getElementById('dashboardSearch');
+    if (searchInput) {
+        searchInput.value = '';
+        searchInput.dispatchEvent(new Event('input'));
+    }
+}
+
+// Sort Table from Dropdown
+function applySortFromDropdown() {
+    const sortVal = document.getElementById('sortBySelect').value;
+    const tableBody = document.getElementById('employeeTableBody');
+    if (!tableBody) return;
+
+    const rows = Array.from(tableBody.querySelectorAll('tr:not(.no-results-row)'));
+
+    rows.sort((a, b) => {
+        if (sortVal === 'id-asc') return parseInt(a.dataset.id || 0) - parseInt(b.dataset.id || 0);
+        if (sortVal === 'id-desc') return parseInt(b.dataset.id || 0) - parseInt(a.dataset.id || 0);
+        if (sortVal === 'salary-desc') return parseFloat(b.dataset.salary || 0) - parseFloat(a.dataset.salary || 0);
+        if (sortVal === 'salary-asc') return parseFloat(a.dataset.salary || 0) - parseFloat(b.dataset.salary || 0);
+        if (sortVal === 'name-asc') return a.innerText.localeCompare(b.innerText);
+        if (sortVal === 'name-desc') return b.innerText.localeCompare(a.innerText);
+        return 0;
+    });
+
+    rows.forEach(row => tableBody.appendChild(row));
+}
+
+// Sort Table Column Click
+let currentSortCol = -1;
+let sortAsc = true;
+
+function sortTableByColumn(colIndex) {
+    const tableBody = document.getElementById('employeeTableBody');
+    if (!tableBody) return;
+
+    if (currentSortCol === colIndex) {
+        sortAsc = !sortAsc;
+    } else {
+        currentSortCol = colIndex;
+        sortAsc = true;
+    }
+
+    // Reset sort icons
+    for (let i = 0; i <= 4; i++) {
+        const icon = document.getElementById('sortIcon' + i);
+        if (icon) icon.textContent = '↕';
+    }
+    const currentIcon = document.getElementById('sortIcon' + colIndex);
+    if (currentIcon) currentIcon.textContent = sortAsc ? '▲' : '▼';
+
+    const rows = Array.from(tableBody.querySelectorAll('tr:not(.no-results-row)'));
+
+    rows.sort((a, b) => {
+        const cellA = a.children[colIndex].innerText.trim();
+        const cellB = b.children[colIndex].innerText.trim();
+
+        if (colIndex === 0) { // ID
+            return sortAsc ? parseInt(cellA.replace('#','')) - parseInt(cellB.replace('#','')) : parseInt(cellB.replace('#','')) - parseInt(cellA.replace('#',''));
+        }
+        if (colIndex === 3 || colIndex === 4) { // Salary
+            const valA = parseFloat(cellA.replace(/[^0-9.-]+/g,"")) || 0;
+            const valB = parseFloat(cellB.replace(/[^0-9.-]+/g,"")) || 0;
+            return sortAsc ? valA - valB : valB - valA;
+        }
+        return sortAsc ? cellA.localeCompare(cellB) : cellB.localeCompare(cellA);
+    });
+
+    rows.forEach(row => tableBody.appendChild(row));
+}
+
+// Export Table Data to CSV
+function exportTableToCSV(filename) {
+    const csv = [];
+    const rows = document.querySelectorAll("#payrollTable tr:not(.no-results-row)");
+    
+    for (let i = 0; i < rows.length; i++) {
+        const row = [], cols = rows[i].querySelectorAll("td, th");
+        for (let j = 0; j < cols.length - 1; j++) { // Skip action column
+            let data = cols[j].innerText.replace(/(\r\n|\n|\r)/gm, " ").trim();
+            data = data.replace(/"/g, '""');
+            row.push('"' + data + '"');
+        }
+        csv.push(row.join(","));
+    }
+
+    // Download CSV File
+    const csvFile = new Blob([csv.join("\n")], { type: "text/csv" });
+    const downloadLink = document.createElement("a");
+    downloadLink.download = filename;
+    downloadLink.href = window.URL.createObjectURL(csvFile);
+    downloadLink.style.display = "none";
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    document.body.removeChild(downloadLink);
+}
 </script>
 </body>
 </html>
-
-
