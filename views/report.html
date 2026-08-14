@@ -65,19 +65,19 @@
                         <tbody>
                             <tr>
                                 <td class="py-3 px-3">Basic Salary</td>
-                                <td class="py-3 px-3 text-end fw-semibold">$<?php echo number_format($data['basic_salary'] ?? 0, 2); ?></td>
+                                <td class="py-3 px-3 text-end fw-semibold">₱<?php echo number_format($data['basic_salary'] ?? 0, 2); ?></td>
                             </tr>
                             <tr>
                                 <td class="py-3 px-3">Allowances (+)</td>
-                                <td class="py-3 px-3 text-end text-success fw-semibold">+$<?php echo number_format($data['allowances'] ?? 0, 2); ?></td>
+                                <td class="py-3 px-3 text-end text-success fw-semibold">+₱<?php echo number_format($data['allowances'] ?? 0, 2); ?></td>
                             </tr>
                             <tr>
                                 <td class="py-3 px-3">Deductions (-)</td>
-                                <td class="py-3 px-3 text-end text-danger fw-semibold">-$<?php echo number_format($data['deductions'] ?? 0, 2); ?></td>
+                                <td class="py-3 px-3 text-end text-danger fw-semibold">-₱<?php echo number_format($data['deductions'] ?? 0, 2); ?></td>
                             </tr>
                             <tr class="table-success fs-4 fw-bold">
                                 <td class="py-3 px-3">Net Take-Home Salary</td>
-                                <td class="py-3 px-3 text-end text-success">$<?php echo number_format($data['net_salary'] ?? 0, 2); ?></td>
+                                <td class="py-3 px-3 text-end text-success">₱<?php echo number_format($data['net_salary'] ?? 0, 2); ?></td>
                             </tr>
                             <tr>
                                 <td class="py-3 px-3">Payment Date</td>

@@ -28,24 +28,24 @@
                         <input type="hidden" name="employee_id" value="<?php echo $employee['employee_id']; ?>">
 
                         <div class="mb-4">
-                            <label class="form-label fw-bold fs-6">Basic Salary ($)</label>
+                            <label class="form-label fw-bold fs-6">Basic Salary (₱)</label>
                             <input type="number" step="0.01" name="basic_salary" id="basic_salary" class="form-control form-control-lg" placeholder="0.00" required>
                         </div>
 
                         <div class="mb-4">
-                            <label class="form-label fw-bold fs-6">Allowances ($)</label>
+                            <label class="form-label fw-bold fs-6">Allowances (₱)</label>
                             <input type="number" step="0.01" name="allowances" id="allowances" class="form-control form-control-lg" placeholder="0.00" value="0.00">
                         </div>
 
                         <div class="mb-4">
-                            <label class="form-label fw-bold fs-6">Deductions ($)</label>
+                            <label class="form-label fw-bold fs-6">Deductions (₱)</label>
                             <input type="number" step="0.01" name="deductions" id="deductions" class="form-control form-control-lg" placeholder="0.00" value="0.00">
                         </div>
 
                         <!-- Live Net Salary Calculator Badge -->
                         <div class="card bg-success-subtle border-success border-2 text-center mb-4 py-3 shadow-sm rounded-3">
                             <small class="text-uppercase fw-bold text-success-emphasis d-block mb-1">⚡ Live Estimated Net Salary</small>
-                            <strong class="fs-2 text-success" id="net_salary_preview">$0.00</strong>
+                            <strong class="fs-2 text-success" id="net_salary_preview">₱0.00</strong>
                         </div>
 
                         <div class="mb-4">
@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const deductions = parseFloat(deductionsInput.value) || 0;
 
         const net = Math.max(0, (basic + allowances) - deductions);
-        netPreview.textContent = '$' + net.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        netPreview.textContent = '₱' + net.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
     [basicInput, allowancesInput, deductionsInput].forEach(input => {
